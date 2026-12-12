@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AttendEase | Login</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+
+<div class="auth-card">
+    <div class="auth-logo">AttendEase<span>.</span></div>
+    <p class="auth-subtitle">Welcome back! Login to your account.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}
+        <div class="message">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username"
+               placeholder="Enter username" required>
+
+        <label>Password</label>
+        <div class="password-wrap">
+            <input type="password" name="password"
+                   id="loginPassword"
+                   placeholder="Enter password" required>
+            <button type="button"
+                    class="show-password"
+                    onclick="togglePassword('loginPassword', this)">
+                Show
+            </button>
+        </div>
+
+        <button type="submit" class="auth-button">Login</button>
+    </form>
+
+    <p class="auth-footer">
+        First time here?
+        <a href="{{ url_for('signup') }}">Create Admin Account</a>
+    </p>
+</div>
+
+<script>
+function togglePassword(id, button) {
+    const field = document.getElementById(id);
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.innerText = "Hide";
+    } else {
+        field.type = "password";
+        button.innerText = "Show";
+    }
+}
+</script>
+
+</body>
+</html>

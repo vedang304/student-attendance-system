@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Reports</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">AttendEase.</div>
+
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('students') }}">Students</a>
+    <a href="{{ url_for('attendance') }}">Attendance</a>
+    <a href="{{ url_for('reports') }}" class="active">Reports</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h1>Attendance Reports</h1>
+        <p>View complete attendance history</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Records</h3>
+            <h2>{{ total_records }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Present</h3>
+            <h2>{{ total_present }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Absent</h3>
+            <h2>{{ total_absent }}</h2>
+        </div>
+
+    </div>
+
+    <div class="table-box">
+
+        <h2>Attendance History</h2>
+             
+<form method="GET" action="{{ url_for('reports') }}">
+
+    <label>Select Attendance Date:</label>
+
+    <input type="date"
+           name="date"
+           value="{{ selected_date }}"
+           required>
+
+    <button type="submit">Filter</button>
+
+    <a href="{{ url_for('reports') }}"
+       class="action-link">
+        Show All
+    </a>
+
+</form>
+
+<div class="table-box">
+
+    <h2>Student-wise Attendance Report</h2>
+
+    <table>
+        <tr>
+            <th>Student Name</th>
+            <th>Roll Number</th>
+            <th>Total Classes</th>
+            <th>Present</th>
+            <th>Absent</th>
+            <th>Attendance %</th>
+        </tr>
+
+        {% for student in student_reports %}
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+            <td>{{ student[4] }}</td>
+            <td>
+                {% if student[5] is not none %}
+                    {{ student[5] }}%
+                {% else %}
+                    No Record
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+
+<br>
+
+        <table>
+            <tr>
+                <th>Student Name</th>
+                <th>Roll Number</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+
+            {% for record in records %}
+            <tr>
+                <td>{{ record[0] }}</td>
+                <td>{{ record[1] }}</td>
+                <td>{{ record[2] }}</td>
+                <td>{{ record[3] }}</td>
+            </tr>
+            {% endfor %}
+
+            {% if not records %}
+            <tr>
+                <td colspan="4">No Attendance Records Found</td>
+            </tr>
+            {% endif %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

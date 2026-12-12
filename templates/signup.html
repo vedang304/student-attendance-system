@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AttendEase | Sign Up</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+
+<div class="auth-card">
+    <div class="auth-logo">AttendEase<span>.</span></div>
+    <p class="auth-subtitle">Create your administrator account.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}
+        <div class="message">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username"
+               placeholder="Choose a username" required>
+
+        <label>Password</label>
+        <div class="password-wrap">
+            <input type="password" name="password"
+                   id="signupPassword"
+                   placeholder="Minimum 8 characters" required>
+            <button type="button" class="show-password"
+                    onclick="togglePassword('signupPassword', this)">
+                Show
+            </button>
+        </div>
+
+        <label>Confirm Password</label>
+        <div class="password-wrap">
+            <input type="password" name="confirm_password"
+                   id="confirmPassword"
+                   placeholder="Enter password again" required>
+            <button type="button" class="show-password"
+                    onclick="togglePassword('confirmPassword', this)">
+                Show
+            </button>
+        </div>
+
+        <button type="submit" class="auth-button">
+            Create Account
+        </button>
+    </form>
+
+    <p class="auth-footer">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Login</a>
+    </p>
+</div>
+
+<script>
+function togglePassword(id, button) {
+    const field = document.getElementById(id);
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.innerText = "Hide";
+    } else {
+        field.type = "password";
+        button.innerText = "Show";
+    }
+}
+</script>
+
+</body>
+</html>

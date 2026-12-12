@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">AttendEase.</div>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('students') }}">Students</a>
+    <a href="{{ url_for('attendance') }}" class="active">
+        Attendance
+    </a>
+    <a href="{{ url_for('reports') }}">Reports</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h1>Attendance Management</h1>
+    </div>
+
+    <div class="form-box">
+
+        <h2>Mark Student Attendance</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Select Student</label>
+
+            <select name="student_id" required>
+                <option value="">Choose Student</option>
+
+                {% for student in students %}
+                <option value="{{ student[0] }}">
+                    {{ student[1] }} - {{ student[2] }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <br><br>
+
+            <label>Select Date</label>
+            <input type="date" name="date" required>
+
+            <label>Attendance Status</label>
+
+            <select name="status" required>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Save Attendance</button>
+
+        </form>
+
+    </div>
+
+    <div class="table-box">
+
+        <h2>Attendance Records</h2>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Roll No.</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+
+            {% for record in records %}
+            <tr>
+                <td>{{ record[0] }}</td>
+                <td>{{ record[1] }}</td>
+                <td>{{ record[2] }}</td>
+                <td>{{ record[3] }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
