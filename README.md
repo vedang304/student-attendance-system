@@ -26,16 +26,16 @@ A web-based Student Attendance Management System developed using **Python, Flask
   📸 Screenshots
 
    Login Page
-![Login Page](screenshot/login.png)
+![Login Page](Screenshot/login.png)
 
    Dashboard
-![Dashboard](screenshot/dashboard.png)
+![Dashboard](Screenshot/dashboard.png)
 
    Student Management
-![Student Management](screenshot/students.png)
+![Student Management](Screenshot/students.png)
 
    Attendance Reports
-![Attendance Reports](screenshot/reports.png)
+![Attendance Reports](Screenshot/reports.png)
 
    📂 Project Structure
 
