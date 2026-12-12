@@ -1,28 +1,23 @@
-  🎓 Student Attendance Management System
+ AttendEase – Student Attendance Management System
 
-A web-based Student Attendance Management System developed using **Python, Flask, MySQL, HTML and CSS**. This project helps manage student records, track daily attendance and maintain attendance reports through a simple web interface.
+AttendEase is a web-based Student Attendance Management System developed using Python, Flask, MySQL, HTML, and CSS.
 
-   🚀 Features
+The application helps administrators manage student records, mark daily attendance, and generate attendance reports through a simple and user-friendly interface.
 
-- 🔐 User Authentication – Secure login for authorized users.
-- 📊 Dashboard – View important attendance statistics.
-- 👨‍🎓 Student Management – Add, view, update and delete student records.
-- 📝 Attendance Tracking – Mark students as Present or Absent.
-- 📅 Attendance Records – Maintain daily attendance records.
-- 📈 Attendance Reports – View attendance history and reports.
-- 🔍 Student Search – Find student records easily.
+   Key Features
+- Admin login and signup
+- Secure password hashing
+- Student record management
+- Daily attendance management
+- Attendance reports
+- MySQL database integration
+- Environment-based configuration using `.env`
 
-   🛠️ Technologies Used
-
- Technology | Purpose 
-
-  Python    | Backend Programming 
-  Flask     | Web Framework 
-  MySQL     | Database Management 
-  HTML      | Frontend Structure 
-  CSS       | Styling 
-  GitHub    | Version Control 
-
+   Technologies Used
+- Backend: Python, Flask
+- Database: MySQL
+- Frontend: HTML, CSS
+- Tools: VS Code, Git, GitHub
   📸 Screenshots
 
    Login Page
