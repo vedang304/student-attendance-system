@@ -50,3 +50,14 @@ git clone https://github.com/vedang304/student-attendance-system.git
 
    2. Navigate to the Project Folder
 
+ Future Enhancements
+
+The following features are planned for future versions of AttendEase:
+
+- Edit and Delete Students: Add options to update student details and remove student records.
+- Advanced Attendance Reports:  Generate detailed attendance reports with date-wise and student-wise analysis.
+- Excel/PDF Export: Allow adinistrators to download attendance reports in Excel and PDF formats.
+- Admin Profile Management: Add options to update admin profile details and change passwords.
+- Dashboard Improvements: Introduce visual charts and statistics to provide better insights into attendance records.
+
+These enhancements aim to make AttendEase more efficient, user-friendly, and suitable for larger educational institutions.
